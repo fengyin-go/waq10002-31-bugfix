@@ -1,0 +1,16 @@
+{
+  "note": "修复前（原始生产包 app-DU6lMRkC，同一试验档：故事台账 + 8500 条压力归档，Chromium 156，CDP CPU 降速 6x，每档一次 CP-P771「确认记录」真实点击，探针=点击捕获时刻到首个 setTimeout 回调入口）",
+  "deltas_ms": [85.9, 74.4, 95.8, 104.0, 70.8],
+  "median_ms": 85.9,
+  "threshold_median_ms": 35,
+  "median_pass": false,
+  "root_cause_profile_under_6x_ms": {
+    "mono_archive_raw_bytes": 1935951,
+    "pressure_rows": 8500,
+    "json_stringify_whole_avg": 16.42,
+    "localStorage_setItem_whole_avg_includes_stringify": 54.6,
+    "single_click_save_whole": 55.3,
+    "small_module_setItem_avg": 0.34
+  },
+  "root_cause": "saveRows 每次动作都把含 8500 条压力归档的整档 JSON.stringify 后同步写入单一 localStorage 键；且 readStorage 用 {...SEED, ...parsed} 合并，缺页模块的内置示例会进入缓存并在保存其他台账时被整体写回旧档。"
+}

@@ -1,0 +1,107 @@
+{
+  "total": 20,
+  "passed": 20,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "fresh browser shows seed CATH-0003 sample",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "fresh browser persists full seed archive",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "missing cathodic page shows empty state (no CATH-0003 sample)",
+      "ok": true,
+      "detail": "阴极保护"
+    },
+    {
+      "name": "archive has no cathodic key before any save",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "other-location turnover confirmed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "saving turnover does not materialise cathodic sample into old archive",
+      "ok": true,
+      "detail": "keys=['turnover']"
+    },
+    {
+      "name": "no CATH-0003 written into archive",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reopened old archive cathodic page still has no sample",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "explicit zero cathodic stays zero after saving turnover",
+      "ok": true,
+      "detail": "cathodic=[]"
+    },
+    {
+      "name": "first TO-P241 confirm blocked while CP-P771 not adopted (stays 待确认)",
+      "ok": true,
+      "detail": "status=待确认 reason=交接单 TO-P241 引用东站 P24旧读数 CATH-0003；本站唯一已复核补记 CP-P771 的复核记录已注明它补的是这笔旧读数，但接班员尚未核对采用。请先在「阴极保护」台账打开 CP-P771 并点击「确认记录」完成采用，再回到本交接单（TO-P241）办理确认。"
+    },
+    {
+      "name": "block reason names CP-P771 and adoption step",
+      "ok": true,
+      "detail": "赵建国\t钱继班\t东站 P24\tTO-P241\t赵建国\tv2026.12\t东站 P24 班组交接，读数引用旧号 CATH-0003\t待确认 | 确认受阻：交接单 TO-P241 引用东站 P24旧读数 CATH-0003；本站唯一已复核补记 CP-P771 的复核记录已注明它补的是这笔旧读数，但接班员尚未核对采用。请先在「阴极保护」台账打开 CP-P771 并点击「确认记录」完成采用，再回到本交接单（T"
+    },
+    {
+      "name": "reopen shows persisted block reason",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "CP-P771 confirm records adoption (status 已确认 + adopted flag)",
+      "ok": true,
+      "detail": "status=已确认 adopted=True"
+    },
+    {
+      "name": "adoption links back to TO-P241",
+      "ok": true,
+      "detail": "adoptedBy=TO-P241"
+    },
+    {
+      "name": "TO-P241 completes with CP-P771 receipt",
+      "ok": true,
+      "detail": "{\"status\": \"已确认\", \"receiptReadingId\": \"CP-P771\", \"receiptOldRef\": \"CATH-0003\", \"receiptNo\": \"RCPT-TO-P241\"}"
+    },
+    {
+      "name": "receipt visible in row after confirm and names CP-P771",
+      "ok": true,
+      "detail": "交接回执： 实际采用读数编号 CP-P771 （对应原读数 CATH-0003 · 东站 P24）"
+    },
+    {
+      "name": "reopened confirmed TO shows actual adopted reading CP-P771",
+      "ok": true,
+      "detail": "交接回执： 实际采用读数编号 CP-P771 （对应原读数 CATH-0003 · 东站 P24）"
+    },
+    {
+      "name": "repeat confirm is idempotent (single receipt, unchanged timestamp)",
+      "ok": true,
+      "detail": "before=2026-12-09T23:16:35.913Z after=2026-12-09T23:16:35.913Z"
+    },
+    {
+      "name": "non-reading turnover TO-OTHER-09 confirms normally",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "pressure archive count remains 8500 after functional flow",
+      "ok": true,
+      "detail": "pressure=8500"
+    }
+  ]
+}

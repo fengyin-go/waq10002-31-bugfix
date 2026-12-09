@@ -31,7 +31,8 @@ body { margin: 0; background: #f6f8fb; color: #1f2937; }
 .btn.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
 .btn.ghost { background: transparent; }
 .link { border: none; background: none; color: var(--brand); cursor: pointer; padding: 0; }
-.page-foot { display: flex; justify-content: space-between; margin-top: 8px; font-size: 12px; color: var(--muted); }
+.page-foot { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; justify-content: space-between; margin-top: 8px; font-size: 12px; color: var(--muted); }
+.page-foot .error-text, .page-foot .notice-text { flex: 1 1 260px; text-align: right; line-height: 1.5; }
 .error-text { color: #b42318; }
 .modal-backdrop { position: fixed; inset: 0; background: rgb(15 23 42 / 35%); display: grid; place-items: center; padding: 20px; z-index: 20; }
 .modal { width: min(560px, 100%); max-height: 90vh; overflow: auto; background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 20px 50px rgb(15 23 42 / 20%); }
@@ -253,3 +254,43 @@ h2 {
 }
 .status-legend { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 10px; font-size: 12px; color: var(--muted); }
 .legend-item { background: #eef2f7; border-radius: 999px; padding: 2px 10px; }
+
+/* 交接读数核对：行内受阻原因 / 回执 / 补记采用标记 */
+.status-cell { min-width: 150px; }
+.status-text { font-weight: 600; }
+.notice-text { color: #17633a; }
+.row-reason {
+  margin-top: 6px;
+  padding: 6px 8px;
+  border-left: 3px solid #d92d20;
+  background: #fef3f2;
+  color: #b42318;
+  border-radius: 4px;
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: normal;
+}
+.reason-label { font-weight: 700; }
+.row-receipt {
+  margin-top: 6px;
+  padding: 6px 8px;
+  border-left: 3px solid #12b76a;
+  background: #ecfdf3;
+  color: #067647;
+  border-radius: 4px;
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: normal;
+}
+.receipt-label { font-weight: 700; }
+.adopt-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #e0efff;
+  color: #1849a9;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}

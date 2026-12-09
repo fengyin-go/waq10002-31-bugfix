@@ -48,7 +48,32 @@
       <tbody>
         <tr v-for="row in rows" :key="String(row.id)" :data-testid="`row-${row.id}`" :data-status="String(row.status)">
           <td v-for="column in meta.fields" :key="column">{{ row[column] ?? '—' }}</td>
-          <td>{{ row.status }}</td>
+          <td class="status-cell">
+            <span class="status-text">{{ row.status }}</span>
+            <span
+              v-if="row.adopted === true"
+              class="adopt-badge"
+              :data-testid="`cathodic-adopted-${row.id}`"
+            >已采用<template v-if="row.adoptedBy"> → {{ row.adoptedBy }}</template></span>
+            <div
+              v-if="row.blockReason && row.status !== '已确认'"
+              class="row-reason"
+              :data-testid="`turnover-block-reason-${row.id}`"
+            >
+              <span class="reason-label">确认受阻：</span>{{ row.blockReason }}
+            </div>
+            <div
+              v-if="row.receiptReadingId"
+              class="row-receipt"
+              :data-testid="`turnover-receipt-${row.id}`"
+            >
+              <span class="receipt-label">交接回执：</span>
+              实际采用读数编号 <strong>{{ row.receiptReadingId }}</strong>
+              <template v-if="row.receiptOldRef">
+                （对应原读数 {{ row.receiptOldRef }}<template v-if="row.receiptStation"> · {{ row.receiptStation }}</template>）
+              </template>
+            </div>
+          </td>
           <td class="row-actions">
             <button
               v-for="action in meta.actions"
@@ -88,7 +113,8 @@
 
     <footer class="page-foot">
       <span>共 {{ total }} 条{{ meta.name }}记录</span>
-      <span v-if="errorMessage" class="error-text">{{ errorMessage }}</span>
+      <span v-if="noticeMessage" class="notice-text" role="status">{{ noticeMessage }}</span>
+      <span v-if="errorMessage" class="error-text" role="alert">{{ errorMessage }}</span>
     </footer>
   </section>
 </template>
@@ -110,6 +136,7 @@ const meta = moduleMeta(props.moduleKey)
 const rows = ref<EntryRow[]>([])
 const total = ref(0)
 const errorMessage = ref('')
+const noticeMessage = ref('')
 const filters = ref<Record<string, string>>({})
 const filterFields = meta.fields.slice(0, 3)
 const showCreate = ref(false)
@@ -167,11 +194,19 @@ async function submitCreate() {
 
 async function runAction(action: string, row: EntryRow) {
   errorMessage.value = ''
+  noticeMessage.value = ''
   try {
     const result = await applyAction(meta.key, Number(row.id), action)
-    if (!result.ok) throw new Error(result.message)
+    // 业务校验未通过时，服务层已把原因落到记录上；仍然重新加载，
+    // 使行内的受阻原因、回执或采用标记立即更新。
     await reload()
+    if (!result.ok) {
+      errorMessage.value = result.message
+      return
+    }
+    noticeMessage.value = result.message
   } catch (error) {
+    await reload().catch(() => undefined)
     errorMessage.value = error instanceof Error ? error.message : '操作失败'
   }
 }

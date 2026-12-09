@@ -1,0 +1,90 @@
+{
+  "protocol": {
+    "browser": "/usr/bin/chromium",
+    "cpu_throttling_rate": 6,
+    "pressure_rows": 8500,
+    "runs": 5,
+    "metric": "click capture timestamp -> first setTimeout callback entry (sentinel 0ms)"
+  },
+  "deltas_ms": [
+    34.4,
+    25.9,
+    26.2,
+    24.1,
+    21.2
+  ],
+  "median_ms": 25.9,
+  "max_ms": 34.4,
+  "threshold_median_ms": 35,
+  "median_pass": true,
+  "all_pressure_counts_ok": true,
+  "all_cp_confirmed": true,
+  "all_cp_adopted": true,
+  "runs": [
+    {
+      "run": 1,
+      "click_to_first_timer_ms": 34.4,
+      "cp_p771_status_after_reopen": "已确认",
+      "cp_p771_adopted_flag": true,
+      "cp_adopted_badge_in_ui": true,
+      "cp_row_shows_confirmed_ui": true,
+      "cathodic_count": 5,
+      "pressure_count": 8500,
+      "pressure_ok": true,
+      "page_errors": [],
+      "wall_click_to_settle_ms": 947.0
+    },
+    {
+      "run": 2,
+      "click_to_first_timer_ms": 25.9,
+      "cp_p771_status_after_reopen": "已确认",
+      "cp_p771_adopted_flag": true,
+      "cp_adopted_badge_in_ui": true,
+      "cp_row_shows_confirmed_ui": true,
+      "cathodic_count": 5,
+      "pressure_count": 8500,
+      "pressure_ok": true,
+      "page_errors": [],
+      "wall_click_to_settle_ms": 813.1
+    },
+    {
+      "run": 3,
+      "click_to_first_timer_ms": 26.2,
+      "cp_p771_status_after_reopen": "已确认",
+      "cp_p771_adopted_flag": true,
+      "cp_adopted_badge_in_ui": true,
+      "cp_row_shows_confirmed_ui": true,
+      "cathodic_count": 5,
+      "pressure_count": 8500,
+      "pressure_ok": true,
+      "page_errors": [],
+      "wall_click_to_settle_ms": 836.8
+    },
+    {
+      "run": 4,
+      "click_to_first_timer_ms": 24.1,
+      "cp_p771_status_after_reopen": "已确认",
+      "cp_p771_adopted_flag": true,
+      "cp_adopted_badge_in_ui": true,
+      "cp_row_shows_confirmed_ui": true,
+      "cathodic_count": 5,
+      "pressure_count": 8500,
+      "pressure_ok": true,
+      "page_errors": [],
+      "wall_click_to_settle_ms": 822.6
+    },
+    {
+      "run": 5,
+      "click_to_first_timer_ms": 21.2,
+      "cp_p771_status_after_reopen": "已确认",
+      "cp_p771_adopted_flag": true,
+      "cp_adopted_badge_in_ui": true,
+      "cp_row_shows_confirmed_ui": true,
+      "cathodic_count": 5,
+      "pressure_count": 8500,
+      "pressure_ok": true,
+      "page_errors": [],
+      "wall_click_to_settle_ms": 744.0
+    }
+  ]
+}
